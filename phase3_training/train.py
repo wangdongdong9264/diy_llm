@@ -8,6 +8,7 @@ import os
 # Add parent directories to path to import modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 
+import config
 from phase2_model.model import LLaMA
 from phase3_training.dataset import TextDataset
 from tokenizers import Tokenizer
@@ -21,49 +22,36 @@ def get_device():
         return "cpu"
 
 def train():
-    # Hyperparameters
-    VOCAB_SIZE = 100  # Should match tokenizer
-    DIM = 128
-    N_LAYERS = 4
-    N_HEADS = 4
-    INTERMEDIATE_DIM = 512
-    MAX_SEQ_LEN = 64
-    BATCH_SIZE = 8
-    LR = 1e-3
-    EPOCHS = 10
-    
     device = get_device()
     print(f"Using device: {device}")
 
     # 1. Load Tokenizer
-    tokenizer_path = "../phase1_tokenizer/tokenizer.json"
-    if not os.path.exists(tokenizer_path):
-        print("Error: Tokenizer not found. Please run phase1 first.")
+    if not os.path.exists(config.TOKENIZER_PATH):
+        print(f"Error: Tokenizer not found at {config.TOKENIZER_PATH}. Please run phase1 first.")
         return
-    tokenizer = Tokenizer.from_file(tokenizer_path)
+    tokenizer = Tokenizer.from_file(config.TOKENIZER_PATH)
 
     # 2. Load Dataset
-    corpus_path = "../phase1_tokenizer/data/corpus.txt"
-    dataset = TextDataset(tokenizer, corpus_path, MAX_SEQ_LEN)
-    dataloader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=True)
+    dataset = TextDataset(tokenizer, config.CORPUS_PATH, config.MAX_SEQ_LEN)
+    dataloader = DataLoader(dataset, batch_size=config.BATCH_SIZE, shuffle=True)
 
     # 3. Initialize Model
     model = LLaMA(
-        vocab_size=VOCAB_SIZE,
-        dim=DIM,
-        n_layers=N_LAYERS,
-        n_heads=N_HEADS,
-        intermediate_dim=INTERMEDIATE_DIM,
-        max_seq_len=MAX_SEQ_LEN
+        vocab_size=config.VOCAB_SIZE,
+        dim=config.DIM,
+        n_layers=config.N_LAYERS,
+        n_heads=config.N_HEADS,
+        intermediate_dim=config.INTERMEDIATE_DIM,
+        max_seq_len=config.MAX_SEQ_LEN
     ).to(device)
 
-    optimizer = optim.AdamW(model.parameters(), lr=LR)
+    optimizer = optim.AdamW(model.parameters(), lr=config.LR)
     criterion = nn.CrossEntropyLoss()
 
     # 4. Training Loop
     model.train()
     print("Starting training...")
-    for epoch in range(EPOCHS):
+    for epoch in range(config.EPOCHS):
         total_loss = 0
         for batch_idx, (x, y) in enumerate(dataloader):
             x, y = x.to(device), y.to(device)
@@ -73,7 +61,7 @@ def train():
             
             # logits shape: [B, S, V]
             # target shape: [B, S]
-            loss = criterion(logits.view(-1, VOCAB_SIZE), y.view(-1))
+            loss = criterion(logits.view(-1, config.VOCAB_SIZE), y.view(-1))
             
             loss.backward()
             optimizer.step()
@@ -81,11 +69,11 @@ def train():
             total_loss += loss.item()
             
         avg_loss = total_loss / len(dataloader)
-        print(f"Epoch [{epoch+1}/{EPOCHS}], Loss: {avg_loss:.4f}")
+        print(f"Epoch [{epoch+1}/{config.EPOCHS}], Loss: {avg_loss:.4f}")
 
     # 5. Save Model
-    torch.save(model.state_dict(), "llama_model.pth")
-    print("Training complete. Model saved to llama_model.pth")
+    torch.save(model.state_dict(), config.MODEL_SAVE_PATH)
+    print(f"Training complete. Model saved to {config.MODEL_SAVE_PATH}")
 
 if __name__ == "__main__":
     train()

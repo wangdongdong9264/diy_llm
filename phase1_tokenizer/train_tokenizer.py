@@ -1,10 +1,15 @@
 import os
+import sys
 from tokenizers import Tokenizer
 from tokenizers.models import BPE
 from tokenizers.trainers import BpeTrainer
 from tokenizers.pre_tokenizers import Whitespace
 
-def train_tokenizer(corpus_path, vocab_size=100):
+# Add parent directory to path to import config
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+import config
+
+def train_tokenizer(corpus_path, vocab_size=config.VOCAB_SIZE):
     print(f"Training tokenizer on {corpus_path}...")
     
     # Initialize a BPE tokenizer
@@ -22,14 +27,13 @@ def train_tokenizer(corpus_path, vocab_size=100):
     tokenizer.train(files, trainer)
     
     # Save the tokenizer
-    output_path = "tokenizer.json"
+    output_path = config.TOKENIZER_PATH
     tokenizer.save(output_path)
     print(f"Tokenizer trained and saved to {output_path}")
     return output_path
 
 if __name__ == "__main__":
-    corpus_file = "data/corpus.txt"
-    if os.path.exists(corpus_file):
-        train_tokenizer(corpus_file)
+    if os.path.exists(config.CORPUS_PATH):
+        train_tokenizer(config.CORPUS_PATH)
     else:
-        print(f"Error: {corpus_file} not found.")
+        print(f"Error: {config.CORPUS_PATH} not found.")

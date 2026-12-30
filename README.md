@@ -34,7 +34,7 @@ Bringing everything together to teach the model how to predict the next token.
 ## 🛠️ Setup & Installation
 
 ### Prerequisites
-- Python 3.10+
+- Python 3.15+
 - PyTorch (with CUDA or MPS support recommended)
 - `tokenizers` library
 

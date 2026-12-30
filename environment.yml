@@ -1,0 +1,9 @@
+name: diy_llm
+channels:
+  - defaults
+dependencies:
+  - python=3.15.3
+  - pip
+  - pip:
+    - torch
+    - tokenizers
