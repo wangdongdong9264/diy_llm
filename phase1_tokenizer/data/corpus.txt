@@ -1,0 +1,8 @@
+The quick brown fox jumps over the lazy dog.
+Artificial intelligence is transforming the world.
+Large language models are based on the transformer architecture.
+Datawhale is an amazing open source community.
+Deep learning requires lots of data and computation.
+Python is a great language for AI development.
+Implementing LLaMA from scratch is a great way to learn.
+Tokenizer training is the first step in building an LLM.
