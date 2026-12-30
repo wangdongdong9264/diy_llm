@@ -56,6 +56,9 @@ Follow these steps in order:
 ```bash
 cd phase1_tokenizer
 python train_tokenizer.py
+
+# test
+python ./test/test_tokenizer_encode_fixed.py
 ```
 
 ### 2. Run the Training Pipeline
@@ -65,7 +68,7 @@ cd ../phase3_training
 python train.py
 
 # tensorboard ( use the `tensorboard` package installed in your current environment )
-# /opt/anaconda3/envs/diy_llm/bin/python -m tensorboard.main --logdir=phase3_training/runs
+/opt/anaconda3/envs/diy_llm/bin/python -m tensorboard.main --logdir=phase3_training/runs
 ```
 
 ## 📊 Hardware Requirements
