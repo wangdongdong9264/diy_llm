@@ -63,6 +63,9 @@ This will load the tokenizer, initialize the LLaMA-style model, and start the tr
 ```bash
 cd ../phase3_training
 python train.py
+
+# tensorboard ( use the `tensorboard` package installed in your current environment )
+# /opt/anaconda3/envs/diy_llm/bin/python -m tensorboard.main --logdir=phase3_training/runs
 ```
 
 ## 📊 Hardware Requirements

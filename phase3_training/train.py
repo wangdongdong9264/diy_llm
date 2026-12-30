@@ -2,8 +2,9 @@ import torch
 import torch.nn as nn
 import torch.optim as optim
 from torch.utils.data import DataLoader
-import sys
 import os
+import sys
+from torch.utils.tensorboard import SummaryWriter
 
 # Add parent directories to path to import modules
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -24,6 +25,10 @@ def get_device():
 def train():
     device = get_device()
     print(f"Using device: {device}")
+
+    # 0. TensorBoard Setup
+    log_dir = os.path.join(os.path.dirname(__file__), "runs")
+    writer = SummaryWriter(log_dir=log_dir)
 
     # 1. Load Tokenizer
     if not os.path.exists(config.TOKENIZER_PATH):
@@ -70,10 +75,12 @@ def train():
             
         avg_loss = total_loss / len(dataloader)
         print(f"Epoch [{epoch+1}/{config.EPOCHS}], Loss: {avg_loss:.4f}")
+        writer.add_scalar("Loss/train", avg_loss, epoch)
 
     # 5. Save Model
     torch.save(model.state_dict(), config.MODEL_SAVE_PATH)
     print(f"Training complete. Model saved to {config.MODEL_SAVE_PATH}")
+    writer.close()
 
 if __name__ == "__main__":
     train()
