@@ -45,7 +45,7 @@ conda create -n diy_llm python=3.15.3 -y
 conda activate diy_llm
 
 # Install dependencies
-pip install torch tokenizers
+pip install -r requirements.txt
 ```
 
 ## 🏃 How to Reproduce
