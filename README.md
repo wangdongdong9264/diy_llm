@@ -1,6 +1,6 @@
 # DIY LLM: From Scratch to LLaMA Architecture
 
-This project is a hands-on implementation of the core principles of Large Language Models (LLMs), specifically following the **LLaMA 2 architecture** as described in the *Happy-LLM* tutorial by Datawhale.
+This project is a hands-on implementation of the core principles of Large Language Models (LLMs)
 
 The goal is to understand how to build, tokenize, and train a small-scale language model from the ground up using PyTorch.
 
@@ -79,4 +79,5 @@ python train.py
 | **Storage** | 500MB | 2GB+ |
 
 ## 📜 License
-This project is for educational purposes. Inspired by the [Datawhale Happy-LLM](https://github.com/datawhalechina/happy-llm) project.
+
+MIT License
